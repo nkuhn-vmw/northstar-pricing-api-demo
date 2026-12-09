@@ -1,0 +1,16 @@
+---
+applications:
+- name: northstar-pricing-api
+  memory: 768M
+  instances: 2
+  stack: cflinuxfs4
+  path: target/northstar-pricing-api-1.0.0.jar
+  buildpacks:
+  - java_buildpack_offline
+  routes:
+  - route: northstar-pricing-api.apps.internal
+  health-check-type: http
+  health-check-http-endpoint: /actuator/health
+  env:
+    JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 21.+ } }'
+    JBP_CONFIG_SPRING_AUTO_RECONFIGURATION: '{ enabled: false }'
